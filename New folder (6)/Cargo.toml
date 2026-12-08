@@ -1,0 +1,17 @@
+[package]
+name = "notepad"
+version = "0.1.0"
+edition = "2021"
+description = "Ultra-lightweight native Windows Notepad remake in pure Rust"
+
+[dependencies]
+# Intentionally zero external crates:
+# Direct Win32 FFI keeps binary size minimal (~100 KB), compile time instant,
+# and idle RAM at ~1.5-3 MB with zero GUI framework or runtime overhead.
+
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
